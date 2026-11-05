@@ -11,7 +11,7 @@
 
      ⚠ These details are currently the group manufacturing unit
        (SIXPRO Precision Lasers, Peenya). Replace with YNSK's own
-       office address / phone / inboxes before going live.
+       office address / phone before going live.
      ──────────────────────────────────────────────────────────── */
   const SITE = {
     address: [
@@ -23,12 +23,12 @@
     ],
     phone:     '+91 95385 95335',
     phoneDial: '+919538595335',
-    email:     'marketing@sixprolasers.com',   // footer + primary contact
-    rfqEmail:  'marketing@sixprolasers.com',   // where quote requests are delivered
+    email:     'ynsklasertech@gmail.com',      // footer + primary contact
+    rfqEmail:  'ynsklasertech@gmail.com',      // where quote requests are delivered
     emails: [
       { label: 'Managing Director', addr: 'satheesh_md@sixprolasers.com' },
-      { label: 'Design',            addr: 'designs@sixprolasers.com' },
-      { label: 'Marketing',         addr: 'marketing@sixprolasers.com' },
+      { label: 'Design',            addr: 'designs@ynsklaser.in' },
+      { label: 'Enquiries',         addr: 'ynsklasertech@gmail.com' },
       { label: 'Accounts',          addr: 'accounts@sixprolasers.com' }
     ],
     hours:    'Monday – Saturday · 9:00 AM – 7:00 PM',

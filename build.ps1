@@ -18,4 +18,4 @@ $html  = [System.IO.File]::ReadAllText($page, $utf8) -replace '(styles\.css|main
 
 $count = (Get-ChildItem $dist -Recurse -File).Count
 Write-Host "dist/ rebuilt - $count files, version $stamp"
-Write-Host "Manual deploy:  npx.cmd wrangler pages deploy `"$dist`" --project-name=ynsk-lasers --branch=main"
+Write-Host "Manual deploy:  npx.cmd wrangler pages deploy `"$dist`" --project-name=ynsklasertech --branch=main"

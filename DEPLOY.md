@@ -9,8 +9,8 @@ GitHub (ynsk-lasers, branch main)
    │  git push
    ▼
 GitHub Actions  ── bash build.sh ──►  dist/  ── wrangler pages deploy ──►  Cloudflare Pages
-                                                                          (ynsk-lasers.pages.dev
-                                                                           → www.ynsklaser.in)
+                                                                          (ynsklasertech.pages.dev
+                                                                           → www.ynsklasertech.com)
 ```
 
 ## One-time setup
@@ -23,14 +23,14 @@ GitHub Actions  ── bash build.sh ──►  dist/  ── wrangler pages dep
 4. Push this folder:
    ```powershell
    cd C:\SIXPRO-LASERS\ynsk-laser-tech
-   git remote add origin https://github.com/<owner>/ynsk-lasers.git
+   git remote add origin https://github.com/sixpro-lasers/ynsk-lasers.git
    git push -u origin main
    ```
 
 ### 2. Cloudflare Pages project
 Use the YNSK project you already created in Cloudflare and note its **exact name**.
 If it doesn't exist yet: **Workers & Pages → Create → Pages tab → Upload assets**, name it
-`ynsk-lasers`, upload the `dist/` folder once, and set the production branch to **`main`**.
+`ynsklasertech` (Pages names cannot contain dots), upload the `dist/` folder once, and set the production branch to **`main`**.
 
 > The project must be a **Direct Upload** project. If it was created with
 > "Connect to Git", see *Alternative* below instead. The two methods can't be mixed
@@ -55,16 +55,16 @@ Repo → **Settings → Secrets and variables → Actions**:
 |---|---|---|
 | Secrets | `CLOUDFLARE_API_TOKEN` | the token from step 3 |
 | Secrets | `CLOUDFLARE_ACCOUNT_ID` | the account ID |
-| Variables | `CF_PAGES_PROJECT` | your Pages project name (only needed if it isn't `ynsk-lasers`) |
+| Variables | `CF_PAGES_PROJECT` | your Pages project name (only needed if it isn't `ynsklasertech`) |
 
 Then **Actions → Deploy to Cloudflare Pages → Run workflow** (or push any commit). A green
 run means the site is live at `https://<project>.pages.dev`.
 
 ### 5. Custom domain
-Pages project → **Custom domains → Set up a custom domain** → `www.ynsklaser.in`, then
-`ynsklaser.in`. If the domain's DNS is in the same Cloudflare account, the CNAME and the
-certificate are created for you. Then add a Redirect Rule that sends `ynsklaser.in` to
-`https://www.ynsklaser.in` (301), as was done for SIXPRO.
+Pages project → **Custom domains → Set up a custom domain** → `www.ynsklasertech.com`, then
+`ynsklasertech.com`. If the domain's DNS is in the same Cloudflare account, the CNAME and the
+certificate are created for you. Then add a Redirect Rule that sends `ynsklasertech.com` to
+`https://www.ynsklasertech.com` (301), as was done for SIXPRO.
 
 If the domain isn't on Cloudflare, add at your registrar:
 `CNAME www → <project>.pages.dev`.
@@ -79,7 +79,7 @@ Edit, commit and `git push`. Actions rebuilds and deploys in about a minute.
 Manual deploy without GitHub (needs `npx wrangler login` once):
 ```powershell
 .\build.ps1
-npx.cmd wrangler pages deploy dist --project-name=ynsk-lasers --branch=main
+npx.cmd wrangler pages deploy dist --project-name=ynsklasertech --branch=main
 ```
 
 ## Alternative: Cloudflare's own Git integration

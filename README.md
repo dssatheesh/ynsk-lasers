@@ -16,10 +16,10 @@ Run it: `npx serve .` (or `python -m http.server 8080`) and open http://localhos
 
 ## Before going live
 1. **Contact details**: edit `SITE` at the top of `js/main.js`. It currently holds the
-   SIXPRO manufacturing unit's address, phone and sixprolasers.com inboxes.
+   SIXPRO manufacturing unit address and phone; enquiries go to ynsklasertech@gmail.com.
 2. **RFQ delivery**: the form posts through FormSubmit to `SITE.rfqEmail`. Submit once from
    the live domain and click the activation email.
-3. **Domain**: canonical/OG/sitemap URLs assume `https://www.ynsklaser.in/`.
+3. **Domain**: canonical/OG/sitemap URLs assume `https://www.ynsklasertech.com/`.
 4. `_headers` (Cloudflare Pages security/cache headers) is copied from the SIXPRO site.
 
 ## Deploy

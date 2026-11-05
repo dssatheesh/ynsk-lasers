@@ -3,7 +3,7 @@
 # One-time setup in GitHub → repo → Settings → Secrets and variables → Actions:
 #   Secrets:   CLOUDFLARE_API_TOKEN   (token with "Cloudflare Pages: Edit")
 #              CLOUDFLARE_ACCOUNT_ID  (Cloudflare dashboard → Workers & Pages → right sidebar)
-#   Variables: CF_PAGES_PROJECT       (optional — the Pages project name; defaults to ynsk-lasers)
+#   Variables: CF_PAGES_PROJECT       (optional — the Pages project name; defaults to ynsklasertech)
 name: Deploy to Cloudflare Pages
 
 on:
@@ -33,4 +33,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'ynsk-lasers' }} --branch=main --commit-dirty=true
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'ynsklasertech' }} --branch=main --commit-dirty=true
