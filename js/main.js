@@ -6,38 +6,40 @@
   document.documentElement.classList.remove('no-js');
 
   /* ────────────────────────────────────────────────────────────
-     1. SITE CONFIG — edit here; header, contact block, footer,
-        map and RFQ destination all update together.
-
-     ⚠ These details are currently the group manufacturing unit
-       (SIXPRO Precision Lasers, Peenya). Replace with YNSK's own
-       office address / phone before going live.
+     1. SITE CONFIG — edit here; the top strip, contact block,
+        footer, map and quote-form destination all update together.
+        Address and phones are from the YNSK brochure.
      ──────────────────────────────────────────────────────────── */
   const SITE = {
     address: [
-      'YNSK LASER TECH',
-      'Plot No. V30, Property No. 1/V-(30)(AB)',
-      'Near SS Weigh Bridge, Chokkasandra',
-      'Peenya 2nd Stage, Industrial Area',
+      'YNSK Laser Tech',
+      '#12, 4th Cross, Kempaiah Garden',
+      '14th Cross, Peenya Industrial Area',
       'Bengaluru – 560058, Karnataka, India'
     ],
-    phone:     '+91 95385 95335',
-    phoneDial: '+919538595335',
-    email:     'ynsklasertech@gmail.com',      // footer + primary contact
-    rfqEmail:  'ynsklasertech@gmail.com',      // where quote requests are delivered
+    phones: [
+      { show: '+91 96328 72727', dial: '+919632872727' },
+      { show: '+91 95385 95335', dial: '+919538595335' }
+    ],
+    email:    'marketing@ynsklaser.in',      // shown in the top strip + footer
+    rfqEmail: 'ynsklasertech@gmail.com',     // where quote requests are delivered
     emails: [
-      { label: 'Managing Director', addr: 'satheesh_md@sixprolasers.com' },
-      { label: 'Design',            addr: 'designs@ynsklaser.in' },
+      { label: 'Marketing',         addr: 'marketing@ynsklaser.in' },
       { label: 'Enquiries',         addr: 'ynsklasertech@gmail.com' },
+      { label: 'Design',            addr: 'designs@ynsklaser.in' },
+      { label: 'Managing Director', addr: 'satheesh_md@sixprolasers.com' },
       { label: 'Accounts',          addr: 'accounts@sixprolasers.com' }
     ],
-    hours:    'Monday – Saturday · 9:00 AM – 7:00 PM',
-    mapQuery: '13.0157139,77.5017304',
-    mapLink:  'https://maps.app.goo.gl/Wui1opSepR8peHcM9'
+    hours: 'Monday – Saturday · 9:00 AM – 7:00 PM',
+    // Text search, so Google pins the YNSK unit. Swap for exact
+    // "lat,lng" coordinates once you have them for a precise marker.
+    mapQuery: 'YNSK Laser Tech, Kempaiah Garden, Peenya Industrial Area, Bengaluru 560058',
+    mapLink:  'https://www.google.com/maps/search/?api=1&query=' +
+              encodeURIComponent('YNSK Laser Tech, Kempaiah Garden, Peenya Industrial Area, Bengaluru 560058')
   };
 
   // FormSubmit forwards submissions to SITE.rfqEmail. The first submission
-  // from each new origin triggers an activation email that must be clicked.
+  // from each new domain sends an activation email that must be clicked once.
   const ENDPOINT = 'https://formsubmit.co/ajax/' + SITE.rfqEmail;
   const SEND_TIMEOUT_MS = 12000;
 
@@ -50,7 +52,9 @@
   /* 2. Config → DOM */
   function applyConfig() {
     $$('[data-site="address"]').forEach(el => { el.innerHTML = SITE.address.map(esc).join('<br>'); });
-    $$('a[data-site="phone"]').forEach(a => { a.href = 'tel:' + SITE.phoneDial; a.textContent = SITE.phone; });
+    SITE.phones.forEach((p, i) => {
+      $$('a[data-site="phone' + (i + 1) + '"]').forEach(a => { a.href = 'tel:' + p.dial; a.textContent = p.show; });
+    });
     $$('a[data-site="email"]').forEach(a => { a.href = 'mailto:' + SITE.email; a.textContent = SITE.email; });
     $$('[data-site="hours"]').forEach(el => { el.textContent = SITE.hours; });
     $$('a[data-site="maplink"]').forEach(a => { a.href = SITE.mapLink; });
@@ -63,10 +67,13 @@
     if (yr) yr.textContent = new Date().getFullYear();
   }
 
-  /* 3. Header: sticky border, mobile menu, scroll spy */
+  /* 3. Header: shadow on scroll, mobile menu, scroll spy, back-to-top */
   function initNav() {
-    const hdr = $('#hdr'), burger = $('#burger'), menu = $('#menu');
-    const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 10);
+    const hdr = $('#hdr'), burger = $('#burger'), menu = $('#menu'), toTop = $('#toTop');
+    const onScroll = () => {
+      hdr.classList.toggle('stuck', window.scrollY > 10);
+      if (toTop) toTop.classList.toggle('show', window.scrollY > 700);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -75,9 +82,13 @@
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     };
-    burger.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    burger.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => {
+      if (menu.classList.contains('open') && !menu.contains(e.target)) setOpen(false);
+    });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 1000) setOpen(false); });
 
     const links = $$('#menu a[href^="#"]:not(.btn)');
     const secs = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
@@ -100,12 +111,12 @@
     items.forEach(el => io.observe(el));
   }
 
-  /* 5. Counters */
+  /* 5. Animated counters */
   function initCounters() {
     const run = (el) => {
       const t = parseFloat(el.dataset.count), suf = el.dataset.suffix || '';
       if (reduced) { el.textContent = t + suf; return; }
-      const t0 = performance.now(), dur = 1400;
+      const t0 = performance.now(), dur = 1500;
       const step = (now) => {
         const p = Math.min((now - t0) / dur, 1);
         el.textContent = Math.round(t * (1 - Math.pow(1 - p, 4))) + suf;
@@ -121,38 +132,13 @@
     nums.forEach(n => io.observe(n));
   }
 
-  /* 6. Capability tabs (WAI-ARIA tabs pattern) */
-  function initTabs() {
-    const tabs = $$('[role="tab"]');
-    const select = (tab) => {
-      tabs.forEach(t => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(t));
-      t.addEventListener('keydown', (e) => {
-        let n = null;
-        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-        if (e.key === 'ArrowLeft')  n = tabs[(i - 1 + tabs.length) % tabs.length];
-        if (e.key === 'Home') n = tabs[0];
-        if (e.key === 'End')  n = tabs[tabs.length - 1];
-        if (n) { e.preventDefault(); select(n); n.focus(); }
-      });
-    });
-  }
-
-  /* 7. Gallery filters + lightbox */
+  /* 6. Gallery filters + lightbox */
   function initGallery() {
     const tiles = $$('.tile');
     const btns = $$('.filters button');
     btns.forEach(b => b.addEventListener('click', () => {
-      btns.forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-      const f = b.dataset.filter;
-      tiles.forEach(t => t.classList.toggle('is-hidden', f !== 'all' && t.dataset.cat !== f));
+      btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      tiles.forEach(t => t.classList.toggle('off', b.dataset.f !== 'all' && t.dataset.cat !== b.dataset.f));
     }));
 
     const lb = $('#lb'), img = $('#lbImg'), cap = $('#lbCap');
@@ -161,11 +147,11 @@
       idx = (i + list.length) % list.length;
       const t = list[idx];
       img.src = t.dataset.full;
-      img.alt = t.querySelector('img').alt;
+      img.alt = $('img', t).alt;
       cap.textContent = t.dataset.cap || '';
     };
     const open = (t) => {
-      list = tiles.filter(x => !x.classList.contains('is-hidden'));
+      list = tiles.filter(x => !x.classList.contains('off'));
       last = document.activeElement;
       show(list.indexOf(t));
       lb.hidden = false;
@@ -176,7 +162,7 @@
     const close = () => {
       lb.classList.remove('show');
       document.body.classList.remove('lock');
-      setTimeout(() => { lb.hidden = true; img.src = ''; }, reduced ? 0 : 300);
+      setTimeout(() => { lb.hidden = true; img.removeAttribute('src'); }, reduced ? 0 : 300);
       if (last) last.focus();
     };
     tiles.forEach(t => {
@@ -198,13 +184,13 @@
     });
   }
 
-  /* 8. Testimonial slider */
+  /* 7. Testimonial slider */
   function initSlider() {
     const track = $('#slides'), dots = $('#dots');
     if (!track) return;
     const slides = $$('.slide', track);
     let i = 0, timer = null;
-    dots.innerHTML = slides.map((_, n) => '<button aria-label="Show testimonial ' + (n + 1) + '"></button>').join('');
+    dots.innerHTML = slides.map((_, n) => '<button type="button" aria-label="Show testimonial ' + (n + 1) + '"></button>').join('');
     const dotBtns = $$('button', dots);
     const go = (n) => {
       i = (n + slides.length) % slides.length;
@@ -223,7 +209,7 @@
     go(0); auto();
   }
 
-  /* 9. Map — lazy-loaded embed, no API key */
+  /* 8. Map — lazy-loaded embed, no API key */
   function initMap() {
     const frame = $('#map');
     if (!frame) return;
@@ -235,7 +221,7 @@
     io.observe(frame);
   }
 
-  /* 10. RFQ form — validate, POST, fall back to mail client */
+  /* 9. Quote form — validate, POST, fall back to the mail client */
   function initForm() {
     const form = $('#rfqForm'), status = $('#status');
     if (!form) return;
@@ -270,13 +256,13 @@
       const d = new FormData(form);
       const body = ['name', 'company', 'email', 'phone', 'service', 'material', 'thickness', 'quantity']
         .map(k => k[0].toUpperCase() + k.slice(1) + ': ' + (d.get(k) || '')).join('\n') +
-        '\n\nPart details:\n' + (d.get('message') || '');
-      const subject = 'YNSK RFQ from ' + (d.get('name') || 'website') + (d.get('company') ? ' (' + d.get('company') + ')' : '');
+        '\n\nRequirement details:\n' + (d.get('message') || '');
+      const subject = 'YNSK quote request from ' + (d.get('name') || 'website') + (d.get('company') ? ' (' + d.get('company') + ')' : '');
       const mailto = (note) => {
         window.location.href = 'mailto:' + SITE.rfqEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         status.className = 'status ok'; status.textContent = note;
       };
-      if (location.protocol === 'file:') { mailto('Opening your email app with the enquiry ready to send.'); return; }
+      if (location.protocol === 'file:') { mailto('Opening your email app with the request ready to send.'); return; }
 
       const btn = $('button[type="submit"]', form), html = btn.innerHTML;
       btn.disabled = true; btn.textContent = 'Sending…';
@@ -288,16 +274,16 @@
         let data = null; try { data = await res.clone().json(); } catch (_) {}
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (data && String(data.success) === 'false') {
-          console.warn('YNSK — RFQ endpoint refused submission:', data.message);
-          mailto('Opening your email app with the enquiry ready to send.');
+          console.warn('YNSK — quote endpoint refused submission:', data.message);
+          mailto('Opening your email app with the request ready to send.');
           return;
         }
         form.reset();
         status.className = 'status ok';
         status.textContent = 'Thank you — your request is with our team. We will respond shortly.';
       } catch (err) {
-        console.warn('YNSK — RFQ POST failed, falling back to mailto:', err && err.message);
-        mailto('We could not reach our server, so your email app has opened with the enquiry ready to send.');
+        console.warn('YNSK — quote POST failed, falling back to mailto:', err && err.message);
+        mailto('We could not reach our server, so your email app has opened with the request ready to send.');
       } finally {
         clearTimeout(timer); btn.disabled = false; btn.innerHTML = html;
       }
@@ -306,7 +292,7 @@
 
   function init() {
     applyConfig(); initNav(); initReveal(); initCounters();
-    initTabs(); initGallery(); initSlider(); initMap(); initForm();
+    initGallery(); initSlider(); initMap(); initForm();
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 })();

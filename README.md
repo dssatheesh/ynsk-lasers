@@ -1,26 +1,31 @@
 # YNSK Laser Tech — Website
 
-Static, dependency-free site for YNSK Laser Tech, the group behind SIXPRO Precision Lasers.
-It is a sister site to `../sixpro-lasers`. The photographs are the same, but the design is
-separate: a light "engineering drawing" theme, Space Grotesk + JetBrains Mono, and cobalt +
-laser-red accents.
+Static, dependency-free site for YNSK Laser Tech, Peenya, Bengaluru. Its content, photos and
+logo come from the YNSK brochure. It uses a colourful theme built on the logo's navy
+(#223778) and gold (#DE8C02).
 
 ```
-index.html      content + structured data
-css/styles.css  design tokens (top of file) + layouts
-js/main.js      SITE config, tabs, gallery filter/lightbox, slider, RFQ form, map
-assets/img/     photography copied from sixpro-lasers (see CREDITS.md)
+index.html            content + structured data
+css/styles.css        colour tokens (top of file) + layouts
+js/main.js            SITE config (address, phones, emails, map), menu, gallery, slider, quote form
+assets/ynsk-logo.svg        full-colour logo (vector, traced from the brochure)
+assets/ynsk-logo-white.svg  white version for dark backgrounds
+assets/favicon.svg          logo emblem
+assets/img/                 brochure photos, WebP + JPEG
 ```
 
-Run it: `npx serve .` (or `python -m http.server 8080`) and open http://localhost:3000.
+Run locally: `npx serve .` and open the printed URL.
 
-## Before going live
-1. **Contact details**: edit `SITE` at the top of `js/main.js`. It currently holds the
-   SIXPRO manufacturing unit address and phone; enquiries go to ynsklasertech@gmail.com.
-2. **RFQ delivery**: the form posts through FormSubmit to `SITE.rfqEmail`. Submit once from
-   the live domain and click the activation email.
-3. **Domain**: canonical/OG/sitemap URLs assume `https://www.ynsklasertech.com/`.
-4. `_headers` (Cloudflare Pages security/cache headers) is copied from the SIXPRO site.
+## Before going live: please confirm
+1. **Cutting thickness table** (`#cutting` in index.html). The brochure's spec table is
+   misaligned, so values were mapped in printed order (30 kW: MS 80, SS 60, Al 40, Brass 30;
+   6 kW: MS 20, SS 14, Al 10, Brass 6, Cu 2). Check these against the machine data.
+2. **Domain**: the brochure prints `www.ynsklasertech.in`, but the site is configured for
+   `www.ynsklasertech.com`, the Cloudflare zone.
+3. **Quote form** goes to `ynsklasertech@gmail.com` through FormSubmit. Activate it once from
+   the live domain.
+4. **Testimonials** are the same customer quotes used on the SIXPRO site. Replace them with
+   YNSK customers' quotes if available.
 
 ## Deploy
-Pushing to `main` deploys to Cloudflare Pages through GitHub Actions. See [DEPLOY.md](DEPLOY.md) for the one-time setup.
+Pushing to `main` deploys to Cloudflare Pages through GitHub Actions. See [DEPLOY.md](DEPLOY.md).
