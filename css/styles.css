@@ -291,27 +291,12 @@ address{ font-style:normal; }
 @media (max-width: 900px){ .tube{ grid-template-columns:1fr; } }
 @media (max-width: 480px){ .adv li{ grid-template-columns:1fr; } }
 
-/* ── structural + facade ─────────────────────── */
-.struct{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
-.struct__media img{ border-radius:var(--r); width:100%; box-shadow:var(--shadow); }
-.struct__body > p:not(.eyebrow){ color:var(--soft); }
-.struct__cols{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
-.struct__cols > div{ background:#fff; border-radius:var(--r-sm); padding:1.2rem 1.3rem; border-top:4px solid var(--blue); }
-.struct__cols > div:last-child{ border-top-color:var(--gold); }
-.struct__cols h3{ font-size:1.05rem; }
-.dots{ list-style:none; margin:0; padding:0; display:grid; gap:.35rem; font-size:.93rem; color:var(--soft); }
-.dots li{ position:relative; padding-left:1.1rem; }
-.dots li::before{ content:""; position:absolute; left:0; top:.6em; width:7px; height:7px; border-radius:50%; background:var(--blue); }
-.struct__strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:2rem 0 clamp(3rem,6vw,5rem); }
-.struct__strip figure{ margin:0; position:relative; border-radius:var(--r); overflow:hidden; }
-.struct__strip img{ width:100%; aspect-ratio:4/3; object-fit:cover; }
-.struct__strip figcaption{ position:absolute; left:.8rem; bottom:.8rem; background:var(--navy); color:#fff; font-family:var(--f-d); font-weight:600; font-size:.9rem; padding:.35rem .8rem; border-radius:100px; }
+/* ── facades ──────────────────────────────── */
 .facade{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(2rem,5vw,4rem); align-items:center; background:#fff; border-radius:28px; padding:clamp(1.2rem,3vw,2.4rem); box-shadow:var(--shadow); position:relative; overflow:hidden; }
 .facade::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:linear-gradient(180deg, var(--green), var(--teal)); }
 .facade__img img{ border-radius:var(--r); width:100%; aspect-ratio:4/4.3; object-fit:cover; }
 .facade__body > p:not(.eyebrow){ color:var(--soft); }
-@media (max-width: 900px){ .struct, .facade{ grid-template-columns:1fr; } }
-@media (max-width: 600px){ .struct__cols{ grid-template-columns:1fr; } .struct__strip{ grid-template-columns:1fr 1fr; } .struct__strip figure:last-child{ grid-column:1/-1; } }
+@media (max-width: 900px){ .facade{ grid-template-columns:1fr; } }
 
 /* ── gallery ─────────────────────────────────── */
 .filters{ display:flex; flex-wrap:wrap; gap:.45rem; }
