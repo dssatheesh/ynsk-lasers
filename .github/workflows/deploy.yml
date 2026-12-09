@@ -33,4 +33,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # first run only: create the Pages project if it doesn't exist yet
+          preCommands: wrangler pages project create ${{ vars.CF_PAGES_PROJECT || 'ynsklasertech' }} --production-branch=main || true
           command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT || 'ynsklasertech' }} --branch=main --commit-dirty=true
